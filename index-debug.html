@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>废弃公寓 - 文字版密室逃脱（调试版）</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #1a1a2e;
+        }
+        #debugConsole {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            height: 400px;
+            background: rgba(0,0,0,0.9);
+            color: #0f0;
+            font-family: monospace;
+            font-size: 12px;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        #debugConsole h3 {
+            margin: 0 0 5px 0;
+            color: #fff;
+            font-size: 14px;
+        }
+        .debug-log {
+            margin-bottom: 5px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 2px;
+        }
+        .debug-time {
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div id="debugConsole">
+        <h3>调试控制台</h3>
+        <div id="debugLogs"></div>
+    </div>
+
+    <div class="game-container">
+        <header class="game-header">
+            <h1>废弃公寓</h1>
+            <div class="stats">
+                <span>线索: <span id="clueCount">0</span></span>
+                <span>提示: <span id="hintCount">3</span></span>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="scene-area">
+                <div id="roomTitle" class="room-title"></div>
+                <div id="roomDescription" class="room-description"></div>
+                <div id="interactionArea" class="interaction-area"></div>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel">
+                    <h3>物品栏</h3>
+                    <div id="inventory" class="inventory"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>出口</h3>
+                    <div id="exitArea"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>操作</h3>
+                    <button id="hintBtn" class="action-btn">获取提示</button>
+                    <button id="saveBtn" class="action-btn">保存游戏</button>
+                    <button id="loadBtn" class="action-btn">读取游戏</button>
+                    <button id="testClickBtn" class="action-btn">测试点击</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <div id="messageArea" class="message-area"></div>
+        </footer>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/rooms.js"></script>
+    <script src="js/puzzles.js"></script>
+    <script src="js/game.js"></script>
+
+    <script>
+        function debugLog(message) {
+            const consoleDiv = document.getElementById('debugLogs');
+            const logEntry = document.createElement('div');
+            logEntry.className = 'debug-log';
+
+            const time = new Date().toLocaleTimeString();
+            logEntry.innerHTML = `<span class="debug-time">[${time}]</span> ${message}`;
+
+            consoleDiv.appendChild(logEntry);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+
+            console.log(`[Game Debug] ${message}`);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            debugLog('页面已加载');
+            debugLog('正在初始化游戏...');
+
+            // 测试按钮
+            document.getElementById('testClickBtn').addEventListener('click', () => {
+                debugLog('测试按钮被点击！');
+
+                if (typeof gameState !== 'undefined') {
+                    debugLog('gameState 对象存在');
+                    debugLog('当前房间: ' + gameState.currentRoom);
+                } else {
+                    debugLog('错误: gameState 对象不存在！');
+                }
+
+                if (typeof rooms !== 'undefined') {
+                    debugLog('rooms 对象存在');
+                    debugLog('房间数量: ' + Object.keys(rooms).length);
+                } else {
+                    debugLog('错误: rooms 对象不存在！');
+                }
+
+                if (typeof updateUI === 'function') {
+                    debugLog('updateUI 函数存在');
+                } else {
+                    debugLog('错误: updateUI 函数不存在！');
+                }
+
+                if (typeof handleInteraction === 'function') {
+                    debugLog('handleInteraction 函数存在');
+                } else {
+                    debugLog('错误: handleInteraction 函数不存在！');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
